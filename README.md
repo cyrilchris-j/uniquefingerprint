@@ -1,4 +1,4 @@
-# UniqueFingerprint
+# UniqueFingerprint.
 
 <p align="center">
   <strong>Interfaces should have a fingerprint.</strong>
