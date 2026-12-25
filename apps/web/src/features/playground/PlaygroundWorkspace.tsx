@@ -16,7 +16,11 @@ import { buildSandboxFiles } from "./files.js";
 import { useRegistryIndex, useRegistryItem } from "../resources/use-catalogue.js";
 import { categorySegmentFor } from "../../components/ResourceTile.js";
 import { useDocumentTitle } from "../../hooks/use-document-title.js";
-import { ADVANCED_RESOURCES, getAdvancedItemBySlug } from "../../advanced/index.js";
+import {
+  ADVANCED_RESOURCES,
+  getAdvancedItemBySlug,
+  generateAdvancedDemoCode,
+} from "../../advanced/index.js";
 
 export interface PlaygroundWorkspaceProps {
   initialItem?: string;
@@ -24,7 +28,7 @@ export interface PlaygroundWorkspaceProps {
 }
 
 export function PlaygroundWorkspace({
-  initialItem,
+  initialItem = "kinetic-editorial-hero",
   embedded = false,
 }: PlaygroundWorkspaceProps): React.JSX.Element {
   const [params, setParams] = useSearchParams();
@@ -68,11 +72,12 @@ export function PlaygroundWorkspace({
   // Local selection for embedded mode, URL param sync for standalone page
   const advancedQuery = params.get("advanced");
   const urlItem = params.get("item") ?? (advancedQuery ? advancedQuery : "");
-  const [localSelected, setLocalSelected] = React.useState(initialItem ?? options[0]?.name ?? "");
+  const defaultSlug = initialItem || "kinetic-editorial-hero";
+  const [localSelected, setLocalSelected] = React.useState(urlItem || defaultSlug);
 
   const selected = embedded
-    ? localSelected || (options[0]?.name ?? "")
-    : urlItem || localSelected || (options[0]?.name ?? "");
+    ? localSelected || defaultSlug
+    : urlItem || localSelected || defaultSlug;
 
   const advItem = React.useMemo(() => getAdvancedItemBySlug(selected), [selected]);
   const coreItem = useRegistryItem(advItem ? "" : selected);
@@ -96,16 +101,7 @@ export function PlaygroundWorkspace({
           {
             path: "demo.tsx",
             type: "registry:component",
-            content: `import React from "react";
-import { ${advItem.title.replace(/[^a-zA-Z0-9]/g, "")} } from "./${advItem.slug}";
-
-export default function Demo() {
-  return (
-    <div className="w-full min-h-screen flex items-center justify-center p-4">
-      <${advItem.title.replace(/[^a-zA-Z0-9]/g, "")} />
-    </div>
-  );
-}`,
+            content: generateAdvancedDemoCode(advItem),
           },
         ],
         meta: {
@@ -141,7 +137,7 @@ export default function Demo() {
   };
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[18.5rem_minmax(0,1fr)] xl:grid-cols-[20.5rem_minmax(0,1fr)] lg:gap-10 xl:gap-14">
+    <div className="grid gap-8 lg:grid-cols-[18.5rem_minmax(0,1fr)] xl:grid-cols-[20.5rem_minmax(0,1fr)] lg:gap-10 xl:gap-14 items-start">
       {/* Resource picker */}
       <aside aria-label="Choose a resource">
         <div className="flex items-baseline justify-between">
@@ -175,7 +171,7 @@ export default function Demo() {
           />
         </div>
 
-        <div className="mt-3 max-h-64 sm:max-h-80 lg:max-h-[34rem] overflow-y-auto border-t border-line divide-y divide-line/25 pr-1">
+        <div className="mt-3 max-h-64 sm:max-h-80 lg:max-h-[30rem] overflow-y-auto border-t border-line divide-y divide-line/25 pr-1 pb-4">
           {index.isLoading ? (
             <Skeleton lines={8} className="pt-4" />
           ) : (

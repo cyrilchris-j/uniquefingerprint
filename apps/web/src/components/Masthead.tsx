@@ -30,7 +30,6 @@ import { ADVANCED_RESOURCES } from "../advanced/index.js";
 import { categorySegmentFor } from "./ResourceTile.js";
 import { useAuth } from "../lib/auth.js";
 import { AccountMenu } from "./AccountMenu.js";
-import { ThemeToggle } from "./ThemeToggle.js";
 import { usePWA } from "./PWAInstall.js";
 
 /**
@@ -176,7 +175,7 @@ export function Masthead(): React.JSX.Element {
               alt="UniqueFingerprint"
               width={36}
               height={36}
-              className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg object-contain shadow-xs ring-1 ring-line/30 transition-transform duration-fast ease-editorial group-hover:scale-105"
+              className="h-8 w-8 sm:h-9 sm:w-9 object-contain mix-blend-screen transition-transform duration-fast ease-editorial group-hover:scale-105"
             />
             <span className="font-display text-base sm:text-lg 2xl:text-xl leading-none tracking-tight text-ink whitespace-nowrap">
               UniqueFingerprint
@@ -523,9 +522,7 @@ export function Masthead(): React.JSX.Element {
             )}
           </div>
 
-          <div className="hidden xl:block">
-            <ThemeToggle />
-          </div>
+
 
           <a
             href="https://github.com/cyrilchris-j/uniquefingerprint"
@@ -672,7 +669,7 @@ export function Masthead(): React.JSX.Element {
                     alt="UniqueFingerprint"
                     width={40}
                     height={40}
-                    className="h-10 w-10 shrink-0 rounded-lg object-contain shadow-xs ring-1 ring-line/30"
+                    className="h-10 w-10 shrink-0 object-contain mix-blend-screen"
                   />
                   <div>
                     <p className="font-display text-base font-medium leading-tight text-ink">Download App</p>
@@ -744,10 +741,7 @@ export function Masthead(): React.JSX.Element {
               ))}
             </ul>
 
-            <div className="mt-8 pt-6 border-t border-line flex items-center justify-between">
-              <span className="eyebrow">Colour theme</span>
-              <ThemeToggle showLabels />
-            </div>
+
           </nav>
         </div>
       ) : null}
